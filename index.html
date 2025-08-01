@@ -1,0 +1,1384 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sibel'in Muhteşem Doğum Günü Kutlaması - 2 Ağustos</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            background: linear-gradient(45deg, #ff6b9d, #c44569, #f8b500, #ff6b9d, #764ba2);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+            min-height: 100vh;
+            position: relative;
+        }
+        
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            25% {
+                background-position: 100% 50%;
+            }
+            50% {
+                background-position: 100% 100%;
+            }
+            75% {
+                background-position: 0% 100%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+        
+        .stars-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.5);
+            }
+        }
+        
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.8);
+            border-radius: 50%;
+            animation: float 4s infinite ease-in-out;
+        }
+        
+        @keyframes float {
+            0%,
+            100% {
+                transform: translateY(0px) rotate(0deg);
+                opacity: 0.8;
+            }
+            50% {
+                transform: translateY(-30px) rotate(180deg);
+                opacity: 1;
+            }
+        }
+        
+        .stage {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            min-height: 100vh;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 10;
+            padding: 2rem;
+        }
+        
+        .stage.active {
+            display: flex;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: stageEnter 1s ease-out forwards;
+        }
+        
+        .stage.fade-out {
+            animation: stageExit 1s ease-in forwards;
+        }
+        
+        @keyframes stageEnter {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) scale(0.95);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        @keyframes stageExit {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-50px) scale(0.95);
+            }
+        }
+        
+        .content {
+            text-align: center;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+            max-width: 900px;
+            width: 100%;
+        }
+        
+        .welcome-text {
+            font-size: 4rem;
+            margin-bottom: 2rem;
+            background: linear-gradient(45deg, #ffd700, #ff6b9d, #ffd700);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: textGlow 3s ease-in-out infinite alternate;
+            text-shadow: none;
+        }
+        
+        @keyframes textGlow {
+            0% {
+                filter: brightness(1) drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.5));
+            }
+            100% {
+                filter: brightness(1.4) drop-shadow(2px 2px 8px rgba(255, 215, 0, 0.8));
+            }
+        }
+        
+        .subtitle {
+            font-size: 1.8rem;
+            margin-bottom: 3rem;
+            line-height: 1.4;
+            opacity: 0;
+            animation: slideUp 1s ease-out 1.5s forwards;
+        }
+        
+        .date-highlight {
+            color: #ffd700;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+        
+        @keyframes slideUp {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .continue-btn {
+            padding: 18px 40px;
+            font-size: 1.3rem;
+            background: linear-gradient(45deg, #ff6b9d, #c44569, #ff6b9d);
+            background-size: 200% 200%;
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.4s ease;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+            opacity: 0;
+            animation: buttonAppear 1s ease-out 2.5s forwards;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .continue-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.6s;
+        }
+        
+        .continue-btn:hover::before {
+            left: 100%;
+        }
+        
+        @keyframes buttonAppear {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.9);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        
+        .continue-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.4);
+            background-position: 100% 0;
+        }
+        
+        .poem-container {
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 3rem;
+            margin: 2rem 0;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+        }
+        
+        .poet-name {
+            font-size: 1.2rem;
+            color: #ffd700;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+        
+        .poem-text {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            font-style: italic;
+            margin-bottom: 1.5rem;
+        }
+        
+        .personal-message {
+            font-size: 1.3rem;
+            color: #ffb3d9;
+            border-top: 2px solid rgba(255, 255, 255, 0.3);
+            padding-top: 2rem;
+            margin-top: 2rem;
+        }
+        
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 2.5rem;
+            max-width: 1200px;
+            width: 100%;
+            padding: 2rem;
+        }
+        
+        .mystery-card {
+            width: 220px;
+            height: 320px;
+            perspective: 1000px;
+            cursor: pointer;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(50px) rotateX(20deg);
+            animation: cardAppear 0.8s ease-out forwards;
+        }
+        
+        .mystery-card:nth-child(1) {
+            animation-delay: 0.3s;
+        }
+        
+        .mystery-card:nth-child(2) {
+            animation-delay: 0.5s;
+        }
+        
+        .mystery-card:nth-child(3) {
+            animation-delay: 0.7s;
+        }
+        
+        .mystery-card:nth-child(4) {
+            animation-delay: 0.9s;
+        }
+        
+        .mystery-card:nth-child(5) {
+            animation-delay: 1.1s;
+        }
+        
+        .mystery-card:nth-child(6) {
+            animation-delay: 1.3s;
+        }
+        
+        .mystery-card:nth-child(7) {
+            animation-delay: 1.5s;
+        }
+        
+        .mystery-card:nth-child(8) {
+            animation-delay: 1.7s;
+        }
+        
+        @keyframes cardAppear {
+            0% {
+                opacity: 0;
+                transform: translateY(50px) rotateX(20deg) rotateY(45deg);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) rotateX(0deg) rotateY(0deg);
+            }
+        }
+        
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+        }
+        
+        .mystery-card:hover .card-inner {
+            transform: rotateY(15deg) rotateX(10deg) scale(1.05);
+        }
+        
+        .mystery-card.flipped .card-inner {
+            transform: rotateY(180deg);
+        }
+        
+        .card-front,
+        .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 25px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+        }
+        
+        .card-front {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .card-back {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            transform: rotateY(180deg);
+            border: 3px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .card-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            animation: bounce 2s infinite;
+            filter: drop-shadow(2px 2px 4px rgba(0, 0, 0, 0.3));
+        }
+        
+        @keyframes bounce {
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-15px);
+            }
+            60% {
+                transform: translateY(-8px);
+            }
+        }
+        
+        .card-title {
+            font-size: 1.4rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .card-content {
+            font-size: 1.1rem;
+            line-height: 1.5;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        
+        .fireworks {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 100;
+        }
+        
+        .firework {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            animation: explode 2s ease-out forwards;
+        }
+        
+        @keyframes explode {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(25);
+                opacity: 0.8;
+            }
+            100% {
+                transform: scale(50);
+                opacity: 0;
+            }
+        }
+        
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+        }
+        
+        .heart {
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background: #ff6b9d;
+            transform: rotate(-45deg);
+            animation: heartFloat 5s ease-in-out infinite;
+        }
+        
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            background: #ff6b9d;
+            border-radius: 50%;
+        }
+        
+        .heart::before {
+            left: 12px;
+            top: 0;
+        }
+        
+        .heart::after {
+            left: 0;
+            top: -12px;
+        }
+        
+        @keyframes heartFloat {
+            0% {
+                transform: translateY(100vh) rotate(-45deg) scale(0.5);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+                transform: translateY(90vh) rotate(-45deg) scale(1);
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(-45deg) scale(0.8);
+                opacity: 0;
+            }
+        }
+        
+        .memory-timeline {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border-radius: 30px;
+            padding: 3rem;
+            margin: 2rem 0;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .timeline-item {
+            margin: 2rem 0;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            border-left: 5px solid #ffd700;
+        }
+        
+        .timeline-date {
+            color: #ffd700;
+            font-weight: bold;
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .timeline-text {
+            font-size: 1.2rem;
+            line-height: 1.6;
+        }
+        
+        .final-surprise {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 40px;
+            padding: 4rem;
+            text-align: center;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+            max-width: 95vw;
+            border: 3px solid #ff6b9d;
+        }
+        
+        .final-surprise h2 {
+            color: #c44569;
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            animation: pulse 2.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.08);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        
+        .final-surprise p {
+            color: #333;
+            font-size: 1.4rem;
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+        }
+        
+        .celebration-canvas {
+            width: 100%;
+            height: 250px;
+            border-radius: 20px;
+            background: linear-gradient(45deg, #ff6b9d, #c44569, #ffd700);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #ff6b9d, #ffd700, #ff6b9d);
+            background-size: 200% 200%;
+            z-index: 1000;
+            transition: width 0.8s ease;
+            animation: progressGlow 2s ease-in-out infinite alternate;
+        }
+        
+        @keyframes progressGlow {
+            0% {
+                box-shadow: 0 0 5px rgba(255, 107, 157, 0.5);
+            }
+            100% {
+                box-shadow: 0 0 20px rgba(255, 107, 157, 0.8);
+            }
+        }
+        
+        .step-indicator {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            border-radius: 25px;
+            padding: 15px 25px;
+            color: white;
+            font-weight: bold;
+            z-index: 1000;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        .audio-controls {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+        }
+        
+        .audio-btn {
+            background: rgba(255, 107, 157, 0.8);
+            border: none;
+            border-radius: 50%;
+            width: 60px;
+            height: 60px;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .audio-btn:hover {
+            transform: scale(1.1);
+            background: rgba(255, 107, 157, 1);
+        }
+        
+        @media (max-width: 768px) {
+            .welcome-text {
+                font-size: 2.5rem;
+            }
+            .subtitle {
+                font-size: 1.3rem;
+            }
+            .cards-container {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+                gap: 1.5rem;
+            }
+            .mystery-card {
+                width: 180px;
+                height: 260px;
+            }
+            .final-surprise {
+                padding: 2.5rem;
+            }
+            .final-surprise h2 {
+                font-size: 2rem;
+            }
+            .poem-container {
+                padding: 2rem;
+            }
+        }
+        /* Yeni animasyonlar */
+        
+        @keyframes starFall {
+            0% {
+                transform: translateY(-10px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes sparkle {
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.5);
+            }
+        }
+        
+        @keyframes butterflyFly {
+            0% {
+                transform: translate(0, 0) rotate(0deg);
+            }
+            25% {
+                transform: translate(60px, -40px) rotate(15deg);
+            }
+            50% {
+                transform: translate(-40px, -80px) rotate(-15deg);
+            }
+            75% {
+                transform: translate(50px, -120px) rotate(10deg);
+            }
+            100% {
+                transform: translate(0, -160px) rotate(0deg);
+            }
+        }
+        
+        @keyframes moonGlow {
+            0% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1.3);
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1);
+            }
+        }
+        
+        @keyframes roseBloom {
+            0% {
+                transform: scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.2) rotate(180deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) rotate(360deg);
+                opacity: 1;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="stars-bg" id="starsBg"></div>
+    <div class="particles" id="particles"></div>
+    <div class="progress-bar" id="progressBar"></div>
+    <div class="step-indicator" id="stepIndicator">Adım 1/12</div>
+    <div class="fireworks" id="fireworks"></div>
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- Adım 1: İlk Karşılama -->
+    <div class="stage active" id="step1" style="display: flex;">
+        <div class="content">
+            <h1 class="welcome-text">🌟 Hoş Geldin Canım Sevgilim ! 🌟</h1>
+            <p class="subtitle">Sana özel hazırladığım sürprizler başlıyor...</p>
+            <button class="continue-btn" onclick="nextStep()">Başlaması İçin Tıkla Sevgilim! ✨</button>
+        </div>
+    </div>
+
+    <!-- Adım 2: Doğum Günü Kutlaması -->
+    <div class="stage" id="step2" style="display: none;">
+        <div class="content">
+            <h1 class="welcome-text">🎉 Doğum Günün Kutlu Olsun Canım Sevgilim! 🎉</h1>
+            <p class="subtitle">Bugün <span class="date-highlight">2 Ağustos</span> - senin özel günün! 🎂</p>
+            <button class="continue-btn" onclick="nextStep()">Teşekkürler Aşkım! 💕</button>
+        </div>
+    </div>
+
+    <!-- Adım 3: Aşk İtirafı -->
+    <div class="stage" id="step3" style="display: none;">
+        <div class="content">
+            <div class="poem-container">
+                <div class="poet-name">~ Nazim Hikmet'ten İlham ~</div>
+                <div class="poem-text">
+                    "Her yiğidin bahtına bir güzel düşermiş,<br> Benim güzelim sensin Sevgilim..."<br><br> Sen benim kalbimin tek sahibisin,<br> Gözlerin yıldızlardan daha parlak,<br> Gülüşün baharda açan çiçeklerden daha güzel.
+                </div>
+                <div class="personal-message">
+                    Bu Özel Gününde Diğer İnsanlardan Bir Farkın Olsun Diye Böyle Birşey Hazırladım Sevgilim 💕
+                </div>
+            </div>
+            <button class="continue-btn" onclick="nextStep()">Ne Kadar Romantiksin! 🌹</button>
+        </div>
+    </div>
+
+    <!-- Adım 4: Özel Tarihimiz -->
+    <div class="stage" id="step4" style="display: none;">
+        <div class="content">
+            <h2 class="welcome-text">💖 Özel Anılarımız 💖</h2>
+            <div class="memory-timeline">
+                <div class="timeline-item">
+                    <div class="timeline-date">10 Temmuz 2025</div>
+                    <div class="timeline-text">
+                        O muhteşem gün... İlk kez "Çıkar mısın benimle?" dediğim an. Kalbim o kadar hızlı atıyordu ki! 💓
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-date">2 Ağustos 2025</div>
+                    <div class="timeline-text">
+                        Ve bugün... Senin doğum günün! Bu özel günde sana olan aşkımı bir kez daha hatırlatmak istiyorum. 🎂✨
+                    </div>
+                </div>
+            </div>
+            <button class="continue-btn" onclick="nextStep()">Çok Tatlısın! 😍</button>
+        </div>
+    </div>
+
+<!-- Adım 5: Şair Sözleri - Ümit -->
+<div class="stage" id="step5" style="display: none;">
+    <div class="content">
+        <div class="poem-container">
+            <div class="poet-name">~ Şair Ümit'ten ~</div>
+            <div class="poem-text">
+                Sibel’im, gözlerinle başlar her güzel düş,<br>
+                Kalbimde sen bir bahar, bitmez bu ateş,<br>
+                Gülüşünle başlar gün, yıldız olur gece,<br>
+                Seninle hayat, sevgilim, sonsuz bir neşe.<br>
+            </div>
+            <div class="personal-message">
+                Bu dizeler senin için, canım Sibel, kalbimden döküldü! 💖✨
+            </div>
+        </div>
+        <button class="continue-btn" onclick="nextStep()">Aşkın Şairi Sensin! 📜</button>
+    </div>
+
+    <!-- Adım 6: Şair Sözleri - Fuzuli -->
+    <div class="stage" id="step6" style="display: none;">
+        <div class="content">
+            <div class="poem-container">
+                <div class="poet-name">~ Fuzuli'den İlham ~</div>
+                <div class="poem-text">
+                    "Muhabbet ehli gönül verdi canın<br> Sensin güzel, sensin hayatımın anlamı<br> Gözlerin iki parlak yıldız gibi<br> Kalbimde yanar hep senin sevgi ateşin..."
+                </div>
+                <div class="personal-message">
+                    Fuzuli'nin sözleri kadar güzelsin Canım Sevgilim , Sen kadar değerli! 💎
+                </div>
+            </div>
+            <button class="continue-btn" onclick="nextStep()">Sen Gerçek Bir Şairsin! 📝</button>
+        </div>
+    </div>
+
+    <!-- Adım 7: Sürpriz Kartları Tanıtma -->
+    <div class="stage" id="step7" style="display: none;">
+        <div class="content">
+            <h2 class="welcome-text">🎁 Sürpriz Kartların Hazır! 🎁</h2>
+            <p class="subtitle">Sana özel 8 sürpriz kart hazırladım. Her birinde farklı bir hediye var!</p>
+            <button class="continue-btn" onclick="nextStep()">Kartları Göster! 🎴</button>
+        </div>
+    </div>
+
+    <!-- Adım 8: Sürpriz Kartlar -->
+    <div class="stage" id="step8" style="display: none;">
+        <div class="content">
+            <h3 class="welcome-text">✨ Sürpriz Kartların ✨</h3>
+            <div class="cards-container" id="cardsContainer">
+                <!-- Kartlar dinamik olarak oluşturulacak -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Adım 9: Şair Sözleri - Baki -->
+    <div class="stage" id="step9" style="display: none;">
+        <div class="content">
+            <div class="poem-container">
+                <div class="poet-name">~ Baki'den İlham ~</div>
+                <div class="poem-text">
+                    "Yüzün güneş, saçların gece güzeli<br> Sensin benim sevgilim, canım güzelim<br> Gözlerinde denizler, dudaklarında bal<br> Sen benim dünyamın en güzel hali..."
+                </div>
+                <div class="personal-message">
+                    Baki'nin sözleri senin güzelliğini anlatmaya yetmiyor bile! 🌅
+                </div>
+            </div>
+            <button class="continue-btn" onclick="nextStep()">Beni Utandırıyorsun! 😊</button>
+        </div>
+    </div>
+
+    <!-- Adım 10: Aşk Mesajı -->
+    <div class="stage" id="step10" style="display: none;">
+        <div class="content">
+            <h2 class="welcome-text">💕 Sana Olan Aşkım 💕</h2>
+            <div class="poem-container">
+                <div class="poem-text">
+                    Sibel'im, sen benim hayatımın anlamısın.<br> Seninle tanıştığım günden beri her şey daha güzel.<br> Gülüşün güneş gibi aydınlatıyor dünyamı,<br> Sesinin tonu kalbimi huzurla dolduruyor.<br><br> Sen benim için sadece bir sevgili değilsin,<br>                    Sen benim en yakın arkadaşım, sırdaşım,<br> Hayat yolculuğumun eş değer yol arkadaşısın! 🌟
+                </div>
+            </div>
+            <button class="continue-btn" onclick="nextStep()">Sen de Çok Özelsin! 💖</button>
+        </div>
+    </div>
+
+    <!-- Adım 11: Gelecek Hayalleri -->
+    <div class="stage" id="step11" style="display: none;">
+        <div class="content">
+            <h2 class="welcome-text">🌈 Birlikte Hayallerimiz 🌈</h2>
+            <div class="poem-container">
+                <div class="poem-text">
+                    Seninle yürümek istiyorum hayat yollarında,<br> Güneş doğarken ve batarken beraber olmak,<br> Yağmurda dans etmek, kar yağışını izlemek,<br> Seninle her mevsimi yaşamak istiyorum.<br><br> Birlikte seyahat etmek, yeni yerler keşfetmek,<br>                    Gece gökyüzündeki yıldızları saymak,<br> Ve en önemlisi... her sabah senin gülüşünle uyanmak! ☀️💕
+                </div>
+            </div>
+            <button class="continue-btn" onclick="nextStep()">Bu Hayaller Çok Güzel! 🥰</button>
+        </div>
+    </div>
+
+    <!-- Adım 12: Final Sürprizi -->
+    <div class="stage" id="step12" style="display: none;">
+        <div class="content">
+            <div class="final-surprise">
+                <h2>🌟 Sibel'im, Sen Benim Dünyamsın! 🌟</h2>
+                <p>
+                    <strong>2 Ağustos 2025</strong> - Bu özel günde sana şunu söylemek istiyorum:
+                    <br><br> Sen benim hayatıma gelen en güzel hediyesin. <span class="date-highlight">10 Temmuz 2025</span>'te çıkma teklifini kabulün, hayatımın dönüm noktası oldu.
+                    <br><br> Nazım Hikmet'in dediği gibi: <em>"Her yiğidin bahtına bir güzel düşermiş, benim güzelim sensin güzelim!"</em>
+                    <br><br> Doğum günün sana sonsuz mutluluk getirsin, güzelim! Zambaklar bile senin zarafetine yetişemez. Sen benim kalbimin kraliçesisin! 👑💕
+                    <br><br>
+                    <strong>🎂 Mutlu Yıllar Canım Benim! 🎂</strong>
+                </p>
+                <canvas class="celebration-canvas" id="celebrationCanvas"></canvas>
+                <br><br>
+                <button class="continue-btn" onclick="restartExperience()" style="margin-top: 20px;">
+                    Tekrar İzle! 🔄
+                </button>
+            </div>
+        </div>
+    </div>
+
+
+    <script>
+        let currentStep = 1;
+        let openedCards = 0;
+        const totalSteps = 12;
+        const totalCards = 8;
+        let audioPlaying = false;
+
+        // Gelişmiş kart verileri
+        const cardData = [{
+            icon: "🌹",
+            title: "Aşk Mesajı",
+            content: "Sibel'im, seninle tanıştığım gün hayatım renklendi! Her günüm seninle daha güzel. Sen benim kalbimin tek sahibisin! 💕",
+            effect: "hearts"
+        }, {
+            icon: "⭐",
+            title: "Dilek Kartı",
+            content: "Tüm dileklerin gerçek olsun! Sen mutlu oldukça ben de mutluyum, canım benim! Yıldızlar senin için parıldıyor! 🌟",
+            effect: "stars"
+        }, {
+            icon: "🎈",
+            title: "Kutlama Kartı",
+            content: "Bu özel günde sana en güzel dilekleri gönderiyorum. Yaşasın doğum günün! Ballonlar gökyüzüne kadar yükselsin! 🎉",
+            effect: "fireworks"
+        }, {
+            icon: "💎",
+            title: "Değerli Anılar",
+            content: "10 Temmuz'dan bugüne kadar birlikte yaşadığımız her anı hatırlıyorum. Sen benim en değerli hazinemsin! 💍",
+            effect: "sparkles"
+        }, {
+            icon: "🦋",
+            title: "Özgürlük",
+            content: "Seninle kendimi özgür hissediyorum. Kelebekler gibi uçalım birlikte! Hayat seninle çok daha güzel! 🌸",
+            effect: "butterflies"
+        }, {
+            icon: "🌙",
+            title: "Gece Mesajı",
+            content: "Gece gökyüzündeki en parlak yıldız bile senin gözlerinden daha güzel değil! Sen benim gecemin ay ışığısın! ✨",
+            effect: "moonlight"
+        }, {
+            icon: "🌺",
+            title: "Bahar Kartı",
+            content: "Sen benim hayatımın baharısın! Seninle her mevsim güzel, ama sen yanımdayken hep bahar gibi hissediyorum! 🌸",
+            effect: "flowers"
+        }, {
+            icon: "💖",
+            title: "Sonsuz Aşk",
+            content: "Seni sonsuza dek seveceğim, birtanem! Bu aşk hiç bitmeyecek, her geçen gün daha da güçlenecek! 💕",
+            effect: "hearts"
+        }];
+
+        // Yıldızlı arka plan oluştur
+        function createStars() {
+            const starsContainer = document.getElementById('starsBg');
+            for (let i = 0; i < 200; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Parçacık sistemi
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 80; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.top = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 4 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 3) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Kartları karıştır
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        function createCards() {
+            const container = document.getElementById('cardsContainer');
+            const selectedCards = shuffleArray(cardData);
+
+            selectedCards.forEach((card, index) => {
+                const cardElement = document.createElement('div');
+                cardElement.className = 'mystery-card';
+                cardElement.innerHTML = `
+                    <div class="card-inner">
+                        <div class="card-front">
+                            <div class="card-icon">❓</div>
+                            <div class="card-title">Sürpriz ${index + 1}</div>
+                            <div class="card-content">Açmak için tıkla!</div>
+                        </div>
+                        <div class="card-back">
+                            <div class="card-icon">${card.icon}</div>
+                            <div class="card-title">${card.title}</div>
+                            <div class="card-content">${card.content}</div>
+                        </div>
+                    </div>
+                `;
+
+                cardElement.addEventListener('click', () => openCard(cardElement, card));
+                container.appendChild(cardElement);
+            });
+        }
+
+        function openCard(cardElement, cardData) {
+            if (cardElement.classList.contains('flipped')) return;
+
+            cardElement.classList.add('flipped');
+            openedCards++;
+
+            // Özel efekt çalıştır
+            triggerEffect(cardData.effect);
+
+            // Progress bar güncelle
+            updateProgress();
+
+            // Tüm kartlar açıldığında sonraki adıma geç
+            setTimeout(() => {
+                if (openedCards === totalCards) {
+                    setTimeout(() => nextStep(), 3000);
+                }
+            }, 1000);
+        }
+
+        function triggerEffect(effectType) {
+            switch (effectType) {
+                case 'hearts':
+                    createFloatingHearts();
+                    break;
+                case 'stars':
+                    createStarShower();
+                    break;
+                case 'fireworks':
+                    createFireworks();
+                    break;
+                case 'sparkles':
+                    createSparkles();
+                    break;
+                case 'butterflies':
+                    createButterflies();
+                    break;
+                case 'moonlight':
+                    createMoonlight();
+                    break;
+                case 'flowers':
+                    createFlowerRain();
+                    break;
+            }
+        }
+
+        function createFloatingHearts() {
+            const container = document.getElementById('floatingHearts');
+            for (let i = 0; i < 15; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                heart.style.animationDuration = (Math.random() * 2 + 4) + 's';
+                container.appendChild(heart);
+
+                setTimeout(() => heart.remove(), 6000);
+            }
+        }
+
+        function createFireworks() {
+            const container = document.getElementById('fireworks');
+            const colors = ['#ff6b9d', '#c44569', '#f8b500', '#ffd700', '#ff4757', '#5f27cd'];
+
+            for (let i = 0; i < 20; i++) {
+                const firework = document.createElement('div');
+                firework.className = 'firework';
+                firework.style.left = Math.random() * 100 + '%';
+                firework.style.top = Math.random() * 100 + '%';
+                firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+                firework.style.animationDelay = Math.random() * 1 + 's';
+                container.appendChild(firework);
+
+                setTimeout(() => firework.remove(), 3000);
+            }
+        }
+
+        function createStarShower() {
+            const container = document.getElementById('fireworks');
+            for (let i = 0; i < 25; i++) {
+                const star = document.createElement('div');
+                star.style.position = 'absolute';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = '-10px';
+                star.style.width = '20px';
+                star.style.height = '20px';
+                star.style.background = '#ffd700';
+                star.style.clipPath = 'polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%)';
+                star.style.animation = `starFall 4s ease-in forwards`;
+                star.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(star);
+
+                setTimeout(() => star.remove(), 6000);
+            }
+        }
+
+        function createSparkles() {
+            const container = document.getElementById('fireworks');
+            for (let i = 0; i < 40; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.style.position = 'absolute';
+                sparkle.style.left = Math.random() * 100 + '%';
+                sparkle.style.top = Math.random() * 100 + '%';
+                sparkle.style.width = '6px';
+                sparkle.style.height = '6px';
+                sparkle.style.background = '#fff';
+                sparkle.style.borderRadius = '50%';
+                sparkle.style.boxShadow = '0 0 6px #fff';
+                sparkle.style.animation = `sparkle 3s ease-in-out infinite`;
+                sparkle.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(sparkle);
+
+                setTimeout(() => sparkle.remove(), 4000);
+            }
+        }
+
+        function createButterflies() {
+            const container = document.getElementById('fireworks');
+            for (let i = 0; i < 12; i++) {
+                const butterfly = document.createElement('div');
+                butterfly.innerHTML = '🦋';
+                butterfly.style.position = 'absolute';
+                butterfly.style.left = Math.random() * 100 + '%';
+                butterfly.style.top = Math.random() * 100 + '%';
+                butterfly.style.fontSize = '35px';
+                butterfly.style.animation = `butterflyFly 6s ease-in-out infinite`;
+                butterfly.style.animationDelay = Math.random() * 3 + 's';
+                container.appendChild(butterfly);
+
+                setTimeout(() => butterfly.remove(), 7000);
+            }
+        }
+
+        function createMoonlight() {
+            const container = document.getElementById('fireworks');
+            const moonlight = document.createElement('div');
+            moonlight.style.position = 'absolute';
+            moonlight.style.top = '5%';
+            moonlight.style.left = '50%';
+            moonlight.style.transform = 'translateX(-50%)';
+            moonlight.style.width = '150px';
+            moonlight.style.height = '150px';
+            moonlight.style.background = 'radial-gradient(circle, #ffd700, transparent)';
+            moonlight.style.borderRadius = '50%';
+            moonlight.style.animation = 'moonGlow 4s ease-in-out';
+            container.appendChild(moonlight);
+
+            setTimeout(() => moonlight.remove(), 4000);
+        }
+
+        function createFlowerRain() {
+            const container = document.getElementById('fireworks');
+            const flowers = ['🌸', '🌺', '🌼', '🌻', '🌷', '🌹'];
+
+            for (let i = 0; i < 20; i++) {
+                const flower = document.createElement('div');
+                flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+                flower.style.position = 'absolute';
+                flower.style.left = Math.random() * 100 + '%';
+                flower.style.top = '-10px';
+                flower.style.fontSize = '30px';
+                flower.style.animation = `starFall 5s ease-in forwards`;
+                flower.style.animationDelay = Math.random() * 2 + 's';
+                container.appendChild(flower);
+
+                setTimeout(() => flower.remove(), 7000);
+            }
+        }
+
+        function nextStep() {
+            const currentElement = document.getElementById(`step${currentStep}`);
+
+            // Mevcut adımı gizle
+            currentElement.classList.add('fade-out');
+
+            setTimeout(() => {
+                currentElement.classList.remove('active', 'fade-out');
+                currentElement.style.display = 'none';
+
+                currentStep++;
+
+                if (currentStep <= totalSteps) {
+                    const nextElement = document.getElementById(`step${currentStep}`);
+                    nextElement.style.display = 'flex';
+
+                    // Küçük bir gecikme ile active sınıfını ekle
+                    setTimeout(() => {
+                        nextElement.classList.add('active');
+
+                        // Özel adım işlemleri
+                        if (currentStep === 8) {
+                            setTimeout(() => createCards(), 500);
+                        } else if (currentStep === 12) {
+                            setTimeout(() => initFinalCanvas(), 500);
+                        }
+                    }, 100);
+                }
+
+                updateProgress();
+                updateStepIndicator();
+            }, 1000);
+        }
+
+        function updateProgress() {
+            const progress = document.getElementById('progressBar');
+            let percentage = 0;
+
+            if (currentStep <= 7) {
+                percentage = (currentStep - 1) / (totalSteps - 1) * 60;
+            } else if (currentStep === 8) {
+                percentage = 60 + (openedCards / totalCards) * 25;
+            } else if (currentStep > 8) {
+                percentage = 85 + ((currentStep - 9) / (totalSteps - 9)) * 15;
+            }
+
+            progress.style.width = Math.min(percentage, 100) + '%';
+        }
+
+        function updateStepIndicator() {
+            const indicator = document.getElementById('stepIndicator');
+            indicator.textContent = `Adım ${currentStep}/${totalSteps}`;
+        }
+
+        function restartExperience() {
+            // Sayfayı yenile
+            location.reload();
+        }
+
+        function toggleAudio() {
+            const audio = document.getElementById('bgMusic');
+            const button = document.getElementById('audioToggle');
+
+            if (audioPlaying) {
+                audio.pause();
+                button.textContent = '🔇';
+                audioPlaying = false;
+            } else {
+                audio.play();
+                button.textContent = '🎵';
+                audioPlaying = true;
+            }
+        }
+
+        function initFinalCanvas() {
+            const canvas = document.getElementById('celebrationCanvas');
+            const ctx = canvas.getContext('2d');
+            canvas.width = canvas.offsetWidth;
+            canvas.height = canvas.offsetHeight;
+
+            let particles = [];
+
+            function createParticle() {
+                return {
+                    x: Math.random() * canvas.width,
+                    y: canvas.height,
+                    vx: (Math.random() - 0.5) * 6,
+                    vy: -Math.random() * 8 - 3,
+                    life: 1,
+                    decay: Math.random() * 0.02 + 0.01,
+                    size: Math.random() * 6 + 3,
+                    color: `hsl(${Math.random() * 60 + 300}, 100%, 70%)`,
+                    gravity: 0.15
+                };
+            }
+
+            function updateParticles() {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+                // Yeni parçacık ekle
+                if (Math.random() < 0.4) {
+                    particles.push(createParticle());
+                }
+
+                // Parçacıkları güncelle ve çiz
+                for (let i = particles.length - 1; i >= 0; i--) {
+                    const p = particles[i];
+
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.vy += p.gravity;
+                    p.life -= p.decay;
+
+                    ctx.save();
+                    ctx.globalAlpha = p.life;
+                    ctx.fillStyle = p.color;
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = p.color;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.restore();
+
+                    if (p.life <= 0 || p.y > canvas.height) {
+                        particles.splice(i, 1);
+                    }
+                }
+
+                requestAnimationFrame(updateParticles);
+            }
+
+            updateParticles();
+        }
+
+        // Başlatma fonksiyonları
+        createStars();
+        createParticles();
+        updateProgress();
+        updateStepIndicator();
+
+        // Sürekli efektler
+        setInterval(() => {
+            if (Math.random() < 0.2) createFloatingHearts();
+        }, 4000);
+
+        setInterval(() => {
+            if (Math.random() < 0.15) createFireworks();
+        }, 5000);
+
+        // Otomatik müzik başlatma (kullanıcı etkileşimi sonrası)
+        document.addEventListener('click', function() {
+            if (!audioPlaying) {
+                const audio = document.getElementById('bgMusic');
+                audio.play().catch(() => {
+                    // Ses oynatılamadıysa sessizce devam et
+                });
+                audioPlaying = true;
+            }
+        }, {
+            once: true
+        });
+    </script>
+</body>
+
+</html>
